@@ -1,16 +1,11 @@
-import { useState } from 'react';
+import Game2048 from "./Game2048";
 
-const App = () => {
-  const [count, setCount] = useState(0);
-
+function App() {
   return (
     <div>
-      <p>Hello World!</p>
-      <button onClick={() => setCount((count) => count + 1)}>
-        Count is {count}
-      </button>
+      <Game2048 />
     </div>
   );
-};
+}
 
 export default App;
