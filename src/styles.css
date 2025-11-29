@@ -1,20 +1,22 @@
-
 :root {
   --bg: #faf8ef;
   --board: #bbada0;
   --cell: #cdc1b4;
   --text: #776e65;
   --accent: #8f7a66;
-  --overlay: rgba(0,0,0,0.35);
+  --overlay: rgba(0, 0, 0, 0.35);
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Noto Sans KR, Apple SD Gothic Neo, sans-serif;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Noto Sans KR, Apple
+    SD Gothic Neo, sans-serif;
 }
 
 .game-container {
@@ -53,7 +55,7 @@ body {
 .score .label {
   display: block;
   font-size: 12px;
-  opacity: .9;
+  opacity: 0.9;
 }
 .score .value {
   font-weight: 700;
@@ -69,10 +71,12 @@ body {
   font-weight: 700;
 }
 .btn:disabled {
-  opacity: .5;
+  opacity: 0.5;
   cursor: default;
 }
-.btn:hover:not(:disabled) { filter: brightness(0.98); }
+.btn:hover:not(:disabled) {
+  filter: brightness(0.98);
+}
 
 .board {
   position: relative;
@@ -80,7 +84,7 @@ body {
   padding: 12px;
   border-radius: 16px;
   margin-top: 16px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
 }
 
 .row {
@@ -89,7 +93,9 @@ body {
   gap: 12px;
   margin-bottom: 12px;
 }
-.row:last-child { margin-bottom: 0; }
+.row:last-child {
+  margin-bottom: 0;
+}
 
 .cell {
   width: 100%;
@@ -121,23 +127,57 @@ body {
   text-align: center;
   width: 80%;
   max-width: 320px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
 .hint {
-  opacity: .8;
+  opacity: 0.8;
   margin-top: 12px;
 }
 
-
-.cell-2    { background: #eee4da; color: #776e65; }
-.cell-4    { background: #ede0c8; color: #776e65; }
-.cell-8    { background: #f2b179; color: #f9f6f2; }
-.cell-16   { background: #f59563; color: #f9f6f2; }
-.cell-32   { background: #f67c5f; color: #f9f6f2; }
-.cell-64   { background: #f65e3b; color: #f9f6f2; }
-.cell-128  { background: #edcf72; color: #f9f6f2; }
-.cell-256  { background: #edcc61; color: #f9f6f2; }
-.cell-512  { background: #edc850; color: #f9f6f2; }
-.cell-1024 { background: #edc53f; color: #f9f6f2; font-size: 24px; }
-.cell-2048 { background: #edc22e; color: #f9f6f2; font-size: 24px; }
+.cell-2 {
+  background: #eee4da;
+  color: #776e65;
+}
+.cell-4 {
+  background: #ede0c8;
+  color: #776e65;
+}
+.cell-8 {
+  background: #f2b179;
+  color: #f9f6f2;
+}
+.cell-16 {
+  background: #f59563;
+  color: #f9f6f2;
+}
+.cell-32 {
+  background: #f67c5f;
+  color: #f9f6f2;
+}
+.cell-64 {
+  background: #f65e3b;
+  color: #f9f6f2;
+}
+.cell-128 {
+  background: #edcf72;
+  color: #f9f6f2;
+}
+.cell-256 {
+  background: #edcc61;
+  color: #f9f6f2;
+}
+.cell-512 {
+  background: #edc850;
+  color: #f9f6f2;
+}
+.cell-1024 {
+  background: #edc53f;
+  color: #f9f6f2;
+  font-size: 24px;
+}
+.cell-2048 {
+  background: #edc22e;
+  color: #f9f6f2;
+  font-size: 24px;
+}

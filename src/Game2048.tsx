@@ -1,8 +1,15 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { existsMove, moveMapIn2048Rule } from "./logic";
-import { type SavedState, clearAll, loadHistory, loadState, saveHistory, saveState } from "./storage";
-import type { Direction, Map2048 } from "./types";
-import "./styles.css";
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { existsMove, moveMapIn2048Rule } from './logic';
+import {
+  type SavedState,
+  clearAll,
+  loadHistory,
+  loadState,
+  saveHistory,
+  saveState,
+} from './storage';
+import type { Direction, Map2048 } from './types';
+import './styles.css';
 
 const SIZE = 4;
 
@@ -19,7 +26,9 @@ const getEmptyCells = (board: Map2048): { r: number; c: number }[] => {
   return cells;
 };
 
-const spawnRandomTile = (board: Map2048): { board: Map2048; spawned: number } => {
+const spawnRandomTile = (
+  board: Map2048
+): { board: Map2048; spawned: number } => {
   const empties = getEmptyCells(board);
   if (empties.length === 0) return { board, spawned: 0 };
   const idx = Math.floor(Math.random() * empties.length);
@@ -31,16 +40,21 @@ const spawnRandomTile = (board: Map2048): { board: Map2048; spawned: number } =>
 };
 
 const hasTargetTile = (board: Map2048, target = 128) =>
-  board.flat().some((v) => (typeof v === "number" ? (v as number) >= target : false));
+  board
+    .flat()
+    .some((v) => (typeof v === 'number' ? (v as number) >= target : false));
 
 export default function Game2048() {
-  const [board, setBoard] = useState<Map2048>(() => loadState()?.board ?? emptyBoard());
+  const [board, setBoard] = useState<Map2048>(
+    () => loadState()?.board ?? emptyBoard()
+  );
   const [score, setScore] = useState<number>(() => loadState()?.score ?? 0);
-  const [gameOver, setGameOver] = useState<boolean>(() => loadState()?.gameOver ?? false);
+  const [gameOver, setGameOver] = useState<boolean>(
+    () => loadState()?.gameOver ?? false
+  );
   const [history, setHistory] = useState<SavedState[]>(() => loadHistory());
   const startedRef = useRef(false);
 
-  
   useEffect(() => {
     const isEmpty = board.flat().every((c) => c === null);
     if (!startedRef.current && isEmpty) {
@@ -55,58 +69,64 @@ export default function Game2048() {
     } else {
       startedRef.current = true;
     }
-  }, []);
+  }, [board]);
 
-  const pushHistory = useCallback((s: SavedState) => {
-    const next = [...history, s].slice(-50); 
-    setHistory(next);
-    saveHistory(next);
-  }, [history]);
+  const pushHistory = useCallback(
+    (s: SavedState) => {
+      const next = [...history, s].slice(-50);
+      setHistory(next);
+      saveHistory(next);
+    },
+    [history]
+  );
 
-  const performMove = useCallback((dir: Direction) => {
-    if (gameOver) return;
-    const before = board.map((r) => r.slice());
-    const { result, isMoved, gained } = moveMapIn2048Rule(board, dir);
-    if (!isMoved) return;
+  const performMove = useCallback(
+    (dir: Direction) => {
+      if (gameOver) return;
+      const before = board.map((r) => r.slice());
+      const { result, isMoved, gained } = moveMapIn2048Rule(board, dir);
+      if (!isMoved) return;
 
-    
-    pushHistory({ board: before, score, gameOver });
+      pushHistory({ board: before, score, gameOver });
 
-    
-    const { board: withSpawn } = spawnRandomTile(result);
+      const { board: withSpawn } = spawnRandomTile(result);
 
-   
-    const nextScore = Math.max(0, score + gained);
+      const nextScore = Math.max(0, score + gained);
 
-    const reached128 = hasTargetTile(withSpawn, 128);
-    const noMove = !existsMove(withSpawn);
-    const nextGameOver = reached128 || noMove;
+      const reached128 = hasTargetTile(withSpawn, 128);
+      const noMove = !existsMove(withSpawn);
+      const nextGameOver = reached128 || noMove;
 
-    setBoard(withSpawn);
-    setScore(nextScore);
-    setGameOver(nextGameOver);
-    saveState({ board: withSpawn, score: nextScore, gameOver: nextGameOver });
-  }, [board, score, gameOver, pushHistory]);
+      setBoard(withSpawn);
+      setScore(nextScore);
+      setGameOver(nextGameOver);
+      saveState({ board: withSpawn, score: nextScore, gameOver: nextGameOver });
+    },
+    [board, score, gameOver, pushHistory]
+  );
 
-  
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)) {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
         e.preventDefault();
       }
       switch (e.key) {
-        case "ArrowUp":
-          performMove("up"); break;
-        case "ArrowDown":
-          performMove("down"); break;
-        case "ArrowLeft":
-          performMove("left"); break;
-        case "ArrowRight":
-          performMove("right"); break;
+        case 'ArrowUp':
+          performMove('up');
+          break;
+        case 'ArrowDown':
+          performMove('down');
+          break;
+        case 'ArrowLeft':
+          performMove('left');
+          break;
+        case 'ArrowRight':
+          performMove('right');
+          break;
       }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [performMove]);
 
   const onUndo = () => {
@@ -143,8 +163,16 @@ export default function Game2048() {
             <span className="label">점수</span>
             <span className="value">{score}</span>
           </div>
-          <button className="btn" onClick={onUndo} disabled={history.length === 0}>되돌리기</button>
-          <button className="btn" onClick={onNew}>새 게임</button>
+          <button
+            className="btn"
+            onClick={onUndo}
+            disabled={history.length === 0}
+          >
+            되돌리기
+          </button>
+          <button className="btn" onClick={onNew}>
+            새 게임
+          </button>
         </div>
       </header>
 
@@ -170,26 +198,26 @@ export default function Game2048() {
                   <p>더 이상 이동할 수 없습니다.</p>
                 </>
               )}
-              <button className="btn" onClick={onNew}>다시 시작</button>
+              <button className="btn" onClick={onNew}>
+                다시 시작
+              </button>
             </div>
           </div>
         )}
       </div>
 
-      <p className="hint">키보드 방향키로 조작하세요. 128 타일이 만들어지면 자동으로 종료됩니다.</p>
+      <p className="hint">
+        키보드 방향키로 조작하세요. 128 타일이 만들어지면 자동으로 종료됩니다.
+      </p>
     </div>
   );
 }
 
 function Tile({ value }: { value: number | null }) {
   const className = useMemo(() => {
-    const base = "cell";
+    const base = 'cell';
     const v = value ?? 0;
     return v ? `${base} cell-${v}` : `${base}`;
   }, [value]);
-  return (
-    <div className={className}>
-      {value ?? ""}
-    </div>
-  );
+  return <div className={className}>{value ?? ''}</div>;
 }

@@ -1,9 +1,9 @@
-import type { Map2048 } from "./types";
+import type { Map2048 } from './types';
 
-const KEY_STATE = "game2048_state_v1";
-const KEY_HISTORY = "game2048_history_v1";
-const KEY_SCORE = "game2048_score_v1";
-const KEY_GAMEOVER = "game2048_gameover_v1";
+const KEY_STATE = 'game2048_state_v1';
+const KEY_HISTORY = 'game2048_history_v1';
+const KEY_SCORE = 'game2048_score_v1';
+const KEY_GAMEOVER = 'game2048_gameover_v1';
 
 export type SavedState = {
   board: Map2048;
@@ -34,7 +34,11 @@ export const loadState = (): SavedState | null => {
 };
 
 export const saveHistory = (stack: SavedState[]) => {
-  try { localStorage.setItem(KEY_HISTORY, JSON.stringify(stack)); } catch {}
+  try {
+    localStorage.setItem(KEY_HISTORY, JSON.stringify(stack));
+  } catch (e) {
+    console.error('Failed to save history to localStorage', e);
+  }
 };
 
 export const loadHistory = (): SavedState[] => {
