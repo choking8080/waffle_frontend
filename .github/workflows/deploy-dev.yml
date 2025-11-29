@@ -31,4 +31,4 @@ jobs:
           AWS_REGION: ap-northeast-2
         run: |
           aws s3 sync ./dist s3://2048dev-s3 --delete
-          aws cloudfront create-invalidation --distribution-id 2048_dev --paths "/*"
+          aws cloudfront create-invalidation --distribution-id EWYEYA6SVAWU --paths "/*"
