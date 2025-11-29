@@ -1,4 +1,4 @@
-import Game2048 from "./Game2048";
+import Game2048 from './Game2048';
 
 function App() {
   return (
